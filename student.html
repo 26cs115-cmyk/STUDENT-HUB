@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STUDY HUB | Student Dashboard</title>
+
+    <link rel="stylesheet" href="student.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">🎓 STUDY HUB</h2>
+
+            <!-- PROFILE -->
+            <div class="profile">
+
+                <div class="avatar" id="profileAvatar">S</div>
+
+                <img id="profileImage"
+                     class="profile-image"
+                     src=""
+                     alt="Student Profile">
+
+                <input type="file"
+                       id="profileUpload"
+                       accept="image/*"
+                       onchange="uploadProfilePicture()">
+
+                <h3 id="profileName">Student Name</h3>
+                <p id="profileCollege">College Name</p>
+                <p id="profileBranch">CSE | Student</p>
+
+                <button onclick="editProfile()">Edit Profile</button>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav>
+
+                <a href="#dashboard">🏠 Dashboard</a>
+                <a href="#tasks">📝 My Tasks</a>
+                <a href="#timer-section">⏱ Study Timer</a>
+                <a href="#subjects">📚 Subjects</a>
+                <a href="#study-hours">📖 Study Hours</a>
+                <a href="#weekly-report">📊 Weekly Report</a>
+                <a href="#calendar-section">📅 My Calendar</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Welcome to your personal study space!</p>
+                </div>
+
+                <div class="datetime">
+                    <p id="date"></p>
+                    <h3 id="clock"></h3>
+                </div>
+
+            </header>
+
+
+            <main class="container" id="dashboard">
+
+                <!-- WELCOME -->
+                <section class="welcome">
+
+                    <h2>Welcome to STUDY HUB ✨</h2>
+
+                    <p>
+                        Plan your day, track your progress
+                        and achieve your goals.
+                    </p>
+
+                </section>
+
+
+                <!-- TASK MANAGER -->
+                <section class="card" id="tasks">
+
+                    <h2>📝 My Tasks</h2>
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               id="taskInput"
+                               placeholder="Enter your task">
+
+                        <button onclick="addTask()">Add Task</button>
+
+                    </div>
+
+                    <ul id="taskList"></ul>
+
+                    <div class="progress-area">
+
+                        <h3>Task Progress</h3>
+
+                        <div class="progress-track">
+                            <div id="progressBar"></div>
+                        </div>
+
+                        <p id="progress">0 / 0 tasks completed</p>
+                        <h3 id="percentage">0%</h3>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STUDY TIMER -->
+                <section class="card" id="timer-section">
+
+                    <h2>⏱ Study Timer</h2>
+
+                    <p class="description">
+                        Focus on your studies for 25 minutes.
+                    </p>
+
+                    <div id="timer">25:00</div>
+
+                    <div class="button-group">
+
+                        <button onclick="startTimer()">Start</button>
+                        <button onclick="pauseTimer()">Pause</button>
+                        <button onclick="resetTimer()">Reset</button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MOTIVATIONAL QUOTES -->
+                <section class="card quote-card" id="quote-section">
+
+                    <h2>💡 Daily Motivation</h2>
+
+                    <p id="quote">
+                        Small steps every day lead to big results.
+                    </p>
+
+                    <button onclick="newQuote()">New Quote</button>
+
+                </section>
+
+
+                <!-- SUBJECT TRACKER -->
+                <section class="card" id="subjects">
+
+                    <h2>📚 Subject Tracker</h2>
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               id="subjectInput"
+                               placeholder="Enter subject name">
+
+                        <button onclick="addSubject()">Add Subject</button>
+
+                    </div>
+
+                    <ul id="subjectList"></ul>
+
+                </section>
+
+
+                <!-- STUDY HOURS -->
+                <section class="card" id="study-hours">
+
+                    <h2>📖 Study Hours Tracker</h2>
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               id="hoursSubject"
+                               placeholder="Subject name">
+
+                        <input type="number"
+                               id="hoursInput"
+                               placeholder="Hours"
+                               min="0.1"
+                               step="0.1">
+
+                        <button onclick="addStudyHours()">Add</button>
+
+                    </div>
+
+                    <h3>Total Study Hours: <span id="totalHours">0</span></h3>
+
+                    <ul id="hoursList"></ul>
+
+                </section>
+
+
+                <!-- WEEKLY REPORT -->
+                <section class="card" id="weekly-report">
+
+                    <h2>📊 Study Report</h2>
+
+                    <div class="report-grid">
+
+                        <div class="report-box">
+                            <h3>Completed Tasks</h3>
+                            <p id="reportTasks">0</p>
+                        </div>
+
+                        <div class="report-box">
+                            <h3>Total Subjects</h3>
+                            <p id="reportSubjects">0</p>
+                        </div>
+
+                        <div class="report-box">
+                            <h3>Study Hours</h3>
+                            <p id="reportHours">0</p>
+                        </div>
+
+                    </div>
+
+                    <h3>Subject-wise Study Hours</h3>
+
+                    <div id="weeklyChart"></div>
+
+                    <p class="note">
+                        This report shows your overall recorded progress.
+                    </p>
+
+                </section>
+
+
+                <!-- CALENDAR AND DAILY PLANNER -->
+                <section class="card" id="calendar-section">
+
+                    <h2>📅 My Daily Planner</h2>
+
+                    <p class="description">
+                        Never forget an exam, assignment or important event.
+                    </p>
+
+                    <div class="calendar-input">
+
+                        <input type="text"
+                               id="eventInput"
+                               placeholder="Enter event name">
+
+                        <input type="date"
+                               id="eventDate">
+
+                        <button onclick="addEvent()">Add Event</button>
+
+                    </div>
+
+                    <h3>📌 Upcoming Events</h3>
+
+                    <ul id="eventList"></ul>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer>
+
+                    <p>Made with 💙 | STUDY HUB</p>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="student.js"></script>
+
+</body>
+</html>
